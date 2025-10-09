@@ -1,0 +1,80 @@
+# Updating the Underlying Data
+
+This page explains how to manually update the **preprocessed bike node network data** used by the app.
+
+---
+
+## Overview
+
+The app depends on preprocessed datasets stored in the `data/processed/` folder.  
+These files (GeoJSON and Parquet) are normally **generated automatically** through a GitHub Actions workflow.  
+The workflow downloads and processes regional extracts from **[Geofabrik OpenStreetMap data](https://download.geofabrik.de/)** and then creates a **pull request** containing the updated data.
+
+In most cases, you do **not** need to update these files manually.  
+However, if you want to regenerate or customize the data locally—for example, using different regions or filters—you can do so by running the provided processing scripts.  
+
+Manual updates require **osmium** and **GDAL** to be installed on your system.
+
+---
+
+## Prerequisites
+
+### Required Tools
+
+#### 🧰 osmium-tool  
+Used for filtering and extracting OpenStreetMap relations and nodes.  
+- **Linux:**  
+  ```bash
+  sudo apt install osmium-tool
+  ```
+- **Windows:**
+
+Install via **Conda** or **OSGeo4W** packages.
+
+#### 🌍 GDAL (ogr2ogr)
+
+Used for converting and merging intermediate OSM files into GeoPackages and GeoJSON.
+
+- **Linux:**
+
+  ```bash
+  sudo apt install gdal-bin
+  ```
+
+- **Windows:**
+Install **QGIS** or **OSGeo4W**, and set the following environment variables:
+
+> - **Path**: folder containing ogr2ogr.exe, e.g. `C:\Program Files\QGIS 3.28.6\bin`
+> - **GDAL_DATA**: folder containing `osmconf.ini`, e.g. `C:\Program Files\QGIS 3.28.6\apps\gdal\share\gdal`
+
+---
+
+## Running the Processing Scripts
+### 🪟 On Windows
+From the repository root, run:
+```bash
+python -m scripts.geofabrik_processing
+```
+This Python script orchestrates the full data preparation pipeline.
+It first executes the batch file `geofabrik_processing.bat`, which performs the initial preprocessing - downloading the Geofabrik extracts via **curl**, filtering and preprocessing them with **osmium**, and packaging intermediate results using **ogr2ogr** (GDAL). 
+
+During this stage, the batch file reads a list of target regions from `scripts/geofabrik_file_list.txt`, which contains entries such as `belgium`, `netherlands` and `france/nord-pas-de-calais`. Each region name is appended to the base Geofabrik download URL. The inclusion of French and German border regions supplements the main Belgium and Netherlands datasets, ensuring that cross-border features (which are often cut off at administrative boundaries) are properly captured for a more complete network.
+
+After this preprocessing step, the Python script continues with **additional post-processing in GeoPandas** to clean, transform, and aggregate the data before saving the final outputs to the `data/processed/` folder.
+
+### 🐧 On Linux
+
+A Bash version of the preprocessing logic is available in `scripts/geofabrik_preprocessing.sh`.
+
+This script performs the same **osmium** and **ogr2ogr** (GDAL) operations as the Windows batch file, but it does not handle downloading the raw Geofabrik extracts. 
+
+In the automated workflow defined in `.github/workflows/update_geofabrik.yml`, the process is divided into three steps:
+
+1. **Download** the Geofabrik extracts using curl (handled directly in the workflow YAML).
+2. **Preprocess** the data using scripts/geofabrik_preprocessing.sh (osmium + ogr2ogr).
+3. **Post-process** and export the final outputs using
+   ```bash
+   python -m scripts.geofabrik_processing
+   ```
+Because of this separation, the `scripts.geofabrik_processing` script is not currently intended to be run standalone on a local Linux system.
+With minor modifications - mainly integrating the curl download step and `scripts/geofabrik_preprocessing.sh` - it could easily be adapted into a single, self-contained command similar to the Windows workflow.
