@@ -60,7 +60,14 @@ It first executes the batch file `geofabrik_processing.bat`, which performs the 
 
 During this stage, the batch file reads a list of target regions from `scripts/geofabrik_file_list.txt`, which contains entries such as `belgium`, `netherlands` and `france/nord-pas-de-calais`. Each region name is appended to the base Geofabrik download URL. The inclusion of French and German border regions supplements the main Belgium and Netherlands datasets, ensuring that cross-border features (which are often cut off at administrative boundaries) are properly captured for a more complete network.
 
-After this preprocessing step, the Python script continues with **additional post-processing in GeoPandas** to clean, transform, and aggregate the data before saving the final outputs to the `data/processed/` folder.
+After this preprocessing step, the script continues to process the extracts with **osmium**, package the intermediate results with **ogr2ogr** (GDAL), and finally pass them to the Python layer for **post-processing in GeoPandas**.
+This final step cleans, transforms, and aggregates the data before saving the outputs to the `data/processed/` directory, which contains two subfolders:
+
+- `full/`: Includes the complete processed data covering Belgium + Netherlands (and border regions).
+Intended for local runs where memory is not a constraint.
+- `lite/`: A smaller subset containing only the Belgian network, used in the Render deployment to stay within the 512 MB RAM limit.
+
+This structure ensures that the app can be run both locally (with full data) and on the hosted Render environment without exceeding resource limits.
 
 ### 🐧 On Linux
 
