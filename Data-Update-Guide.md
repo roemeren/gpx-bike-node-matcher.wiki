@@ -49,7 +49,7 @@ Install **QGIS** or **OSGeo4W**, and set the following environment variables:
 
 ---
 
-## Running the Processing Scripts
+## Running the Processing Scripts Manually
 ### 🪟 On Windows
 From the repository root, run:
 ```bash
@@ -85,3 +85,21 @@ In the automated workflow defined in `.github/workflows/update_geofabrik.yml`, t
    ```
 Because of this separation, the `scripts.geofabrik_processing` script is not currently intended to be run standalone on a local Linux system.
 With minor modifications - mainly integrating the curl download step and `scripts/geofabrik_preprocessing.sh` - it could easily be adapted into a single, self-contained command similar to the Windows workflow.
+
+---
+## Automated Data Processing and Deployment
+
+In normal operation, data updates are handled through GitHub Actions.  
+The workflow **`.github/workflows/update_geofabrik.yml`** automates the end-to-end data build process — but it is **triggered manually**, not on a fixed schedule.  While the underlying bike node networks do change over time, the differences are usually minor, so it’s unnecessary to download and process all regional files frequently. Running the update a few times per year is typically sufficient.
+
+The workflow performs the following steps:
+
+1. **Set up the environment** with all required dependencies (osmium, GDAL, and Python libraries).  
+2. **Download the Geofabrik extracts** for the defined regions.  
+3. **Run the preprocessing and post-processing scripts** to rebuild the contents of `data/processed/`.  
+4. **Commit the updated files** to a new branch and create a **pull request** for review.
+
+Once the pull request is manually merged into the main branch, another workflow **`.github/workflows/release.yml`** is automatically triggered.  
+This second workflow **deploys the updated app to Render**, ensuring that the hosted demo always runs with the latest available data.
+
+This automated process ensures that updates are reproducible, version-controlled, and consistent between the local and hosted environments.
