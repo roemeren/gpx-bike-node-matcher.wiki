@@ -6,12 +6,9 @@ This page explains how to manually update the **preprocessed bike node network d
 
 ## Overview
 
-The app depends on preprocessed datasets stored in the `data/processed/` folder.  
-These files (GeoJSON and Parquet) are normally **generated automatically** through a GitHub Actions workflow.  
-The workflow downloads and processes regional extracts from **[Geofabrik OpenStreetMap data](https://download.geofabrik.de/)** and then creates a **pull request** containing the updated data.
+The app depends on preprocessed datasets stored in the `data/processed/` folder.  These files (GeoJSON and Parquet) are normally **generated automatically** through a GitHub Actions workflow. The workflow downloads and processes regional extracts from **[Geofabrik OpenStreetMap data](https://download.geofabrik.de/)** and then creates a **pull request** containing the updated data.
 
-In most cases, you do **not** need to update these files manually.  
-However, if you want to regenerate or customize the data locally—for example, using different regions or filters—you can do so by running the provided processing scripts.  
+In most cases, you do not need to update these files manually.  However, if you want to regenerate or customize the data locally - for example, using different regions or filters - you can do so by running the provided processing scripts.  
 
 Manual updates require **osmium** and **GDAL** to be installed on your system.
 
