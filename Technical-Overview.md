@@ -21,10 +21,9 @@ app/
  ├── constants.py                   # App-wide constants for styling, map settings, and JS integration
  ├── geoprocessing.py               # Core geospatial processing functions (buffering, matching, etc.)
  ├── utils.py                       # App utilities for versions, Plotly setup, tooltips, and charts
- │
- ├── assets/                        # Static assets automatically served by Dash
- │    ├── dashExtensions_default.js # Custom JavaScript functions used by the app
- │    ├── repo-icon.png             # Application icon displayed in header
+ └── assets/                        # Static assets automatically served by Dash
+      ├── dashExtensions_default.js # Custom JavaScript functions used by the app
+      └── repo-icon.png             # Application icon displayed in header
 
 assets/
  └── images/                        # Images used in the README and documentation (not served by Dash)
@@ -36,7 +35,7 @@ core/
 data/
  └── processed/                     # Final processed data used by the app
       ├── full/                     # Combined Belgian + Dutch node network (used for local or offline runs)
-      └── lite/                     # Belgium-only network (used for the deployed Render app with 512 MB RAM limit)
+      ├── lite/                     # Belgium-only network (used for the deployed Render app with 512 MB RAM limit)
       └── DATA_VERSION              # Text file containing the current data version tag (YYMMDD)
 
 scripts/
