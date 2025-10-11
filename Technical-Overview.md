@@ -9,12 +9,12 @@
 
 ## Data Flow
 1. Download [Geofabrik extracts](https://download.geofabrik.de/europe.html) (Belgium, Netherlands + bordering French & German regions)
-2. Filter OSM tags for `rcn` (regional cycling networks)
+2. [Filter OSM tags](https://wiki.openstreetmap.org/wiki/Tag:network%3Drcn) for `rcn` (regional cycling networks)
 3. Build node + segment GeoDataFrames
-4. Match GPX tracks to segments using spatial buffer + intersection thresholds
+4. Match GPX tracks to segments using [spatial buffer](https://pro.arcgis.com/en/pro-app/latest/tool-reference/analysis/buffer.htm) + [intersection](https://pro.arcgis.com/en/pro-app/latest/tool-reference/analysis/intersect.htm) thresholds
 5. Export aggregated stats for visualization in Dash
 
 ## Notes
 - Uses [EPSG:25831](https://spatialreference.org/ref/epsg/25831/) for cross-border metric calculations  
-- [Render app limited](https://gpx-bike-node-matcher.onrender.com/) to 512 MB RAM, so only Belgian data included
+- [Render app](https://gpx-bike-node-matcher.onrender.com/) limited to 512 MB RAM in the free tier, so only Belgian data included
 - [Geometry simplification](https://en.wikipedia.org/wiki/Ramer%E2%80%93Douglas%E2%80%93Peucker_algorithm) set to 10m tolerance, matching done using 20m buffer
