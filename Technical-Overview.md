@@ -1,7 +1,7 @@
 # Technical Overview
 
 ## Stack
-- **Language:** Python 3.12+  
+- **Language:** [Python 3.12+](https://www.python.org/)
 - **Framework:** [Dash (Plotly)](https://dash.plotly.com/)  
 - **Deployment:** [Render](https://render.com/) (Python 3 environment)  
 - **Geospatial libs:** [GeoPandas](https://geopandas.org/en/stable/), [Shapely](https://shapely.readthedocs.io/en/stable/), [Osmium](https://osmcode.org/osmium-tool/), [GDAL](https://gdal.org/en/stable/programs/ogr2ogr.html#ogr2ogr)  
