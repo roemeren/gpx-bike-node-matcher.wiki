@@ -14,7 +14,51 @@
 4. Match GPX tracks to segments using [spatial buffer](https://pro.arcgis.com/en/pro-app/latest/tool-reference/analysis/buffer.htm) + [intersection](https://pro.arcgis.com/en/pro-app/latest/tool-reference/analysis/intersect.htm) thresholds
 5. Export aggregated stats for visualization in Dash
 
+## Repository Structure
+```
+app/
+ ├── dash_app.py                    # Main Dash application (layout, callbacks, and server)
+ ├── constants.py                   # Global app parameters (paths, colors, tolerances, etc.)
+ ├── geoprocessing.py               # Core geospatial processing functions (buffering, matching, etc.)
+ ├── utils.py                       # General-purpose utility functions (I/O, formatting, etc.)
+ │
+ ├── assets/                        # Static assets automatically served by Dash
+ │    ├── dashExtensions_default.js # Custom JavaScript functions used by the app
+ │    ├── repo-icon.png             # Application icon displayed in header
+ │    └── style.css                 # (Optional) Custom CSS overrides for layout/styling
+ │
+assets/
+ └── images/                        # Images used in the README and documentation (not served by Dash)
+
+core/
+ ├── common.py                      # Shared configuration and constants used by both app and data scripts
+ └── conversion.py                  # File conversion and Geofabrik preprocessing utilities (OSM → GeoJSON/Parquet)
+
+data/
+ └── processed/                     # Final processed data used by the app
+      ├── full/                     # Combined Belgian + Dutch node network (used for local or offline runs)
+      └── lite/                     # Belgium-only network (used for the deployed Render app with 512 MB RAM limit)
+      └── DATA_VERSION              # Text file containing the current data version tag (YYMMDD)
+
+scripts/
+ ├── geofabrik_date.py              # Helper script to retrieve the latest Geofabrik extract date
+ ├── geofabrik_file_list.txt        # List of regional Geofabrik extracts to process (e.g., BE, NL, FR)
+ ├── geofabrik_processing.sh        # Shell script for Linux-based Geofabrik download & preprocessing
+ ├── geofabrik_processing.bat       # Batch script for Windows-based Geofabrik preprocessing
+ └── geofabrik_main.py              # Main orchestrator script for downloading, processing, and saving all Geofabrik outputs
+
+.github/
+ └── workflows/                     # GitHub Actions for automation
+      ├── update_geofabrik.yml      # Workflow for automated Geofabrik data update
+      └── deploy_render.yml         # Workflow for building and deploying the app on Render
+
+requirements.txt                    # Python dependencies for the environment
+VERSION                             # Repository or application version identifier
+```
+
 ## Notes
 - Uses [EPSG:25831](https://spatialreference.org/ref/epsg/25831/) for cross-border metric calculations  
 - [Render app](https://gpx-bike-node-matcher.onrender.com/) limited to 512 MB RAM in the free tier, so only Belgian data included
-- [Geometry simplification](https://en.wikipedia.org/wiki/Ramer%E2%80%93Douglas%E2%80%93Peucker_algorithm) set to 10m tolerance, matching done using 20m buffer
+- [Geometry simplification](https://en.wikipedia.org/wiki/Ramer%E2%80%93Douglas%E2%80%93Peucker_algorithm) set to 10m tolerance, matching done using 20m buffer and a minimum overlap ratio of 75%
+- Performance: optional concurrency (for large ZIP files) disabled on Render due to memory limit
+- Data versions: 'Full' vs 'Lite' processed datasets based on run environment
