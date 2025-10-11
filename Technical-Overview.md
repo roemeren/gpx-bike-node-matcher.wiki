@@ -18,7 +18,7 @@
 ```
 app/
  ├── dash_app.py                    # Main Dash application (layout, callbacks, and server)
- ├── constants.py                   # Global app parameters (paths, colors, tolerances, etc.)
+ ├── constants.py                   # App-wide constants for styling, map settings, and JS integration
  ├── geoprocessing.py               # Core geospatial processing functions (buffering, matching, etc.)
  ├── utils.py                       # App utilities for versions, Plotly setup, tooltips, and charts
  │
