@@ -1,6 +1,10 @@
-# Welcome
+# Home
+Welcome to the *gpx-bike-node-matcher* Wiki!
 
-This wiki contains additional documentation for the project.
+This project analyzes and visualizes GPX rides against the Belgian and Dutch bike node networks.  
+Below you'll find information about the technical setup, design choices, and planned improvements.
 
 ## Pages
+- [Technical Overview](Technical-Overview)
+- [Roadmap](Roadmap)
 - [Data Update Guide](Data-Update-Guide)
