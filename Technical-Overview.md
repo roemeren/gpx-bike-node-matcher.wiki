@@ -25,7 +25,7 @@ app/
  ├── assets/                        # Static assets automatically served by Dash
  │    ├── dashExtensions_default.js # Custom JavaScript functions used by the app
  │    ├── repo-icon.png             # Application icon displayed in header
- │
+
 assets/
  └── images/                        # Images used in the README and documentation (not served by Dash)
 
