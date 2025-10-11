@@ -20,7 +20,7 @@ app/
  ├── dash_app.py                    # Main Dash application (layout, callbacks, and server)
  ├── constants.py                   # Global app parameters (paths, colors, tolerances, etc.)
  ├── geoprocessing.py               # Core geospatial processing functions (buffering, matching, etc.)
- ├── utils.py                       # General-purpose utility functions (I/O, formatting, etc.)
+ ├── utils.py                       # App utilities for versions, Plotly setup, tooltips, and charts
  │
  ├── assets/                        # Static assets automatically served by Dash
  │    ├── dashExtensions_default.js # Custom JavaScript functions used by the app
