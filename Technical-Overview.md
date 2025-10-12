@@ -40,7 +40,7 @@ data/
  │
  └── sample/                        # Synthetic sample GPX data for quick app demo/testing
       ├── README.md                 # Description of how and when the sample rides were generated
-      └── sample_rides_ors.zip      # ZIP archive containing 25–50 generated GPX rides across Belgium
+      └── sample_rides_ors.zip      # ZIP archive containing generated GPX rides across Belgium
 
 scripts/
  ├── geofabrik_date.py              # Helper script to retrieve the latest Geofabrik extract date
