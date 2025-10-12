@@ -33,17 +33,22 @@ core/
  └── conversion.py                  # File conversion and Geofabrik preprocessing utilities (OSM → GeoJSON/Parquet)
 
 data/
- └── processed/                     # Final processed data used by the app
-      ├── full/                     # Combined Belgian + Dutch node network (used for local or offline runs)
-      ├── lite/                     # Belgium-only network (used for the deployed Render app with 512 MB RAM limit)
-      └── DATA_VERSION              # Text file containing the current data version tag (YYMMDD)
+ ├── processed/                     # Final processed data used by the app
+ │    ├── full/                     # Combined Belgian + Dutch node network (used for local or offline runs)
+ │    ├── lite/                     # Belgium-only network (used for the deployed Render app with 512 MB RAM limit)
+ │    └── DATA_VERSION              # Text file containing the current data version tag (YYMMDD)
+ │
+ └── sample/                        # Synthetic sample GPX data for quick app demo/testing
+      ├── README.md                 # Description of how and when the sample rides were generated
+      └── sample_rides_ors.zip      # ZIP archive containing 25–50 generated GPX rides across Belgium
 
 scripts/
  ├── geofabrik_date.py              # Helper script to retrieve the latest Geofabrik extract date
  ├── geofabrik_file_list.txt        # List of regional Geofabrik extracts to process (e.g., BE, NL, FR)
  ├── geofabrik_processing.sh        # Shell script for Linux-based Geofabrik download & preprocessing
  ├── geofabrik_processing.bat       # Batch script for Windows-based Geofabrik preprocessing
- └── geofabrik_main.py              # Main orchestrator script for downloading, processing, and saving all Geofabrik outputs
+ ├── geofabrik_main.py              # Main orchestrator script for downloading, processing, and saving all Geofabrik outputs
+ └── generate_sample_gpx.py         # Script generating synthetic GPX rides (via OpenRouteService) for testing/demo use
 
 .github/
  └── workflows/                     # GitHub Actions for automation
