@@ -8,3 +8,4 @@ Below you'll find information about the technical setup, design choices, and pla
 - [Technical Overview](Technical-Overview)
 - [Roadmap](Roadmap)
 - [Data Update Guide](Data-Update-Guide)
+- [Generating Sample GPX Data](Generating-Sample-GPX-Data)
