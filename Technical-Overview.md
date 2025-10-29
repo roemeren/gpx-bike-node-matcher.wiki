@@ -21,9 +21,12 @@ app/
  ├── constants.py                   # App-wide constants for styling, map settings, and JS integration
  ├── geoprocessing.py               # Core geospatial processing functions (buffering, matching, etc.)
  ├── utils.py                       # App utilities for versions, Plotly setup, tooltips, and charts
- └── assets/                        # Static assets automatically served by Dash
-      ├── dashExtensions_default.js # Custom JavaScript functions used by the app
-      └── repo-icon.png             # Application icon displayed in header
+ ├── assets/                        # Static assets automatically served by Dash
+ │    ├── dashExtensions_default.js # Custom JavaScript functions used by the app
+ │    └── repo-icon.png             # Application icon displayed in header
+ └── static/                        # Static files for documentation and sample data
+      ├── README.md                 # Readme explaining static content and usage
+      └── sample_rides_<city>.zip   # Example GPX datasets for demo or testing
 
 assets/
  └── images/                        # Images used in the README and documentation (not served by Dash)
@@ -34,13 +37,9 @@ core/
 
 data/
  ├── processed/                     # Final processed data used by the app
- │    ├── full/                     # Combined Belgian + Dutch node network (used for local or offline runs)
- │    ├── lite/                     # Belgium-only network (used for the deployed Render app with 512 MB RAM limit)
- │    └── DATA_VERSION              # Text file containing the current data version tag (YYMMDD)
- │
- └── sample/                        # Synthetic sample GPX data for quick app demo/testing
-      ├── README.md                 # Description of how and when the sample rides were generated
-      └── sample_rides_ors.zip      # ZIP archive containing generated GPX rides across Belgium
+      ├── full/                     # Combined Belgian + Dutch node network (used for local or offline runs)
+      ├── lite/                     # Belgium-only network (used for the deployed Render app with 512 MB RAM limit)
+      └── DATA_VERSION              # Text file containing the current data version tag (YYMMDD)
 
 scripts/
  ├── geofabrik_date.py              # Helper script to retrieve the latest Geofabrik extract date
