@@ -1,6 +1,6 @@
 # 🧾 Version History
 
-A chronological overview of key releases and functional updates for the **Tableau Workbook Extractor** app.
+A chronological overview of key releases and functional updates for the **Bike Node Network Matcher** app.
 
 ---
 
