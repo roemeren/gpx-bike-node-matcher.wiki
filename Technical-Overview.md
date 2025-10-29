@@ -25,9 +25,6 @@ app/
  │    ├── dashExtensions_default.js     # Custom JavaScript functions used by the app
  │    └── repo-icon.png                 # Application icon displayed in header
  └── static/                            # Static files for documentation and sample data
-      ├── README.md                     # Readme explaining static content and usage
-      └── sample_rides_<city>.zip       # Example GPX datasets for demo or testing
- └── static/                            # Static files for documentation and sample data
       └── sample/                       # Example GPX datasets used for demos and testing
            ├── README.md                # Describes the sample ZIP files
            └── sample_rides_<city>.zip  # Example GPX datasets for demo or testing
