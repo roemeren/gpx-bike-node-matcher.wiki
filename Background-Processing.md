@@ -1,6 +1,7 @@
 # ⚙️ Background Threading and Cooperative Cancellation
 
-This page explains why the app uses a **background thread** and an **event object** to handle processing, and how these two elements make the Dash interface stay responsive — even while heavy geospatial work is being done in the background.
+This page explains why the app uses a **background thread** and an **event object**.
+Together, they keep the Dash interface responsive while heavy geospatial work runs in the background.
 
 ---
 
@@ -14,7 +15,8 @@ When a user uploads a GPX ZIP file and starts processing, the app launches a lar
 - Generates summary files, tables and GeoJSON objects
 
 Each step can take several seconds or minutes, and some loops (e.g. iterating over each GPX file) are long-running.  
-If we were to run all of this inside the main Dash callback, the UI would **freeze completely** until processing finished — no updates, no progress bar, and no Cancel button.
+If all this ran inside the main Dash callback, the UI would freeze until processing finished.
+There would be no updates, no progress bar, and no way to stop or interrupt the task.
 
 To avoid that, we *offload* the heavy computation to a **background thread**.  
 The Dash app (main thread) immediately regains control and can keep doing other things:
@@ -36,8 +38,8 @@ The two threads share a simple dictionary called `progress_data`, which stores:
 - Progress percentage (`progress`)  
 - Status (`running`, `finished`, `cancelled`, etc.)  
 
-The main thread checks (`polls`) this dictionary every few seconds via a Dash `dcc.Interval` component (the *progress poller*).  
-Each poll updates the UI accordingly — progress bar, messages, and button states.
+The main thread checks this dictionary every few seconds using a Dash `dcc.Interval` component.
+Each poll updates the UI with the latest progress, messages, and button states.
 
 This way, the app never blocks or waits directly on the worker thread; it just looks at shared state that both threads can safely read or write.
 
@@ -60,9 +62,9 @@ To achieve this, the app uses a `threading.Event` object called `_stop_event`, w
        # stop gracefully after current step
        return
     ```
-3. When the worker returns "Cancelled", the main Dash callback detects it,
-updates the UI with “Processing cancelled for <filename>”,
-re-enables the buttons, and stops the polling loop — ending the process cleanly.
+3. When the worker returns "Cancelled", the main Dash callback detects it.  
+It updates the UI with "Processing cancelled for <filename>",  
+re-enables the buttons, and stops the polling loop to end the process cleanly.
 
 This pattern ensures that both threads cooperate to stop safely, rather than one being interrupted mid-execution.
 
@@ -91,5 +93,5 @@ essential for apps like this one where processing can take minutes per dataset.
 | **`_stop_event`** | Allows safe, cooperative cancellation of the worker |
 | **Dash poller (`dcc.Interval`)** | Periodically refreshes UI with latest progress |
 
-Together, these components form a **lightweight concurrency layer** within the Dash app —  
-simple, reliable, and sufficient for running large geospatial workflows interactively.
+Together, these components form a **lightweight concurrency layer** within the Dash app.  
+They are simple, reliable, and sufficient for running large geospatial workflows interactively.
