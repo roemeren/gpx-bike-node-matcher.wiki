@@ -32,7 +32,7 @@ In short:
 
 ## 🔄 How the Thread Communicates with the App
 
-The two threads share a simple dictionary called `progress_data`, which stores:
+The two threads share a simple dictionary called `progress_state`, which stores:
 
 - Current step name (`current-task`)  
 - Progress percentage (`progress`)  
@@ -89,7 +89,7 @@ essential for apps like this one where processing can take minutes per dataset.
 | Concept | Purpose |
 |----------|----------|
 | **Background thread** | Runs heavy processing without blocking the Dash UI |
-| **Shared `progress_data`** | Communicates progress, messages, and status |
+| **Shared `progress_state`** | Communicates progress, messages, and status |
 | **`_stop_event`** | Allows safe, cooperative cancellation of the worker |
 | **Dash poller (`dcc.Interval`)** | Periodically refreshes UI with latest progress |
 
