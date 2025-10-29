@@ -65,5 +65,5 @@ VERSION                             # Repository or application version identifi
 - [Geometry simplification](https://en.wikipedia.org/wiki/Ramer%E2%80%93Douglas%E2%80%93Peucker_algorithm) set to 10m tolerance, matching done using 20m buffer and a minimum overlap ratio of 75%
 - Performance: optional concurrency (for large ZIP files) disabled on Render due to memory limit
 - Data versions: 'Full' vs 'Lite' processed datasets based on run environment
-- Sample data: the sample ZIP files are [generated using OpenRouteService](Generating-Sample-GPX-Data), creating fictitious GPX rides that mostly start from a chosen "home city" in Belgium to illustrate typical cycling patterns for testing and demos.
-- Background processing: the app runs heavy GPX and network-matching tasks in a [background thread](Background-Processing), keeping the Dash interface responsive and allowing users to track progress or cancel processing at any time
+- The sample ZIP files are [generated using OpenRouteService](Generating-Sample-GPX-Data), creating fictitious GPX rides that mostly start from a chosen "home city" in Belgium to illustrate typical cycling patterns for testing and demos.
+- The app runs heavy GPX and network-matching tasks in a [background thread](Background-Processing), keeping the Dash interface responsive and allowing users to track progress or cancel processing at any time
