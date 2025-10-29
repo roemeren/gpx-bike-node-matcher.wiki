@@ -9,3 +9,4 @@ Below you'll find information about the technical setup, design choices, and pla
 - [Roadmap](Roadmap)
 - [Data Update Guide](Data-Update-Guide)
 - [Generating Sample GPX Data](Generating-Sample-GPX-Data)
+- [Version History](Version-History)
