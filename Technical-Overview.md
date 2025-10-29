@@ -17,16 +17,20 @@
 ## Repository Structure
 ```
 app/
- ├── dash_app.py                    # Main Dash application (layout, callbacks, and server)
- ├── constants.py                   # App-wide constants for styling, map settings, and JS integration
- ├── geoprocessing.py               # Core geospatial processing functions (buffering, matching, etc.)
- ├── utils.py                       # App utilities for versions, Plotly setup, tooltips, and charts
- ├── assets/                        # Static assets automatically served by Dash
- │    ├── dashExtensions_default.js # Custom JavaScript functions used by the app
- │    └── repo-icon.png             # Application icon displayed in header
- └── static/                        # Static files for documentation and sample data
-      ├── README.md                 # Readme explaining static content and usage
-      └── sample_rides_<city>.zip   # Example GPX datasets for demo or testing
+ ├── dash_app.py                        # Main Dash application (layout, callbacks, and server)
+ ├── constants.py                       # App-wide constants for styling, map settings, and JS integration
+ ├── geoprocessing.py                   # Core geospatial processing functions (buffering, matching, etc.)
+ ├── utils.py                           # App utilities for versions, Plotly setup, tooltips, and charts
+ ├── assets/                            # Static assets automatically served by Dash
+ │    ├── dashExtensions_default.js     # Custom JavaScript functions used by the app
+ │    └── repo-icon.png                 # Application icon displayed in header
+ └── static/                            # Static files for documentation and sample data
+      ├── README.md                     # Readme explaining static content and usage
+      └── sample_rides_<city>.zip       # Example GPX datasets for demo or testing
+ └── static/                            # Static files for documentation and sample data
+      └── sample/                       # Example GPX datasets used for demos and testing
+           ├── README.md                # Describes the sample ZIP files
+           └── sample_rides_<city>.zip  # Example GPX datasets for demo or testing
 
 assets/
  └── images/                        # Images used in the README and documentation (not served by Dash)
