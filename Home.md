@@ -9,5 +9,5 @@ Below you'll find information about the technical setup, design choices, and pla
 - [Roadmap](Roadmap)
 - [GeoFabrik Data Update Guide](Data-Update-Guide)
 - [Generating Sample GPX Data](Generating-Sample-GPX-Data)
-- [Background Threading and Cooperative Cancellation](Background-Processing)
+- [Background Processing](Background-Processing)
 - [Version History](Version-History)
