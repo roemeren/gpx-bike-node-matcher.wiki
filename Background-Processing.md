@@ -1,4 +1,4 @@
-# ⚙️ Background Threading and Cooperative Cancellation
+# ⚙️ Background Processing in the Dash app
 
 This page explains why the app uses a **background thread** and an **event object**.
 Together, they keep the Dash interface responsive while heavy geospatial work runs in the background.
