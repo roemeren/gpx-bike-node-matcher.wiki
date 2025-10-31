@@ -1,7 +1,8 @@
 # ⚙️ Background Processing in the Dash app
 
-This page explains why the app uses a **background thread** and an **event object**.
-Together, they keep the Dash interface responsive while heavy geospatial work runs in the background.
+This page explains why the app uses a **background thread** and an **event object**. Together, they keep the Dash interface responsive while heavy geospatial work runs in the background. 
+
+With recent updates, the same mechanism now also supports **multiple concurrent users**, each running their own background job independently.
 
 ---
 
@@ -30,56 +31,62 @@ In short:
 
 ---
 
+## 👥 Multi-User Extension
+
+Originally, the app was designed for a single user at a time. Now, each connected user (or browser tab) gets a **unique session ID**, and the background processing is isolated per session.
+
+Instead of using one global thread and one global progress dictionary, the app now keeps:
+
+- a **dictionary of threads**, e.g. `_processing_threads[user_id]`,
+- a **dictionary of stop events**, e.g. `_stop_events[user_id]`, and
+- a **dictionary of progress states**, e.g. `progress_data[user_id]`.
+
+This structure allows multiple users to run their own workflows independently without overwriting each other’s state or progress.
+Each user session has its own upload folder, progress tracker, and cancellation logic.
+
 ## 🔄 How the Thread Communicates with the App
 
 The two threads share a simple dictionary called `progress_state`, which stores:
 
 - Current step name (`current-task`)  
 - Progress percentage (`progress`)  
-- Status (`running`, `finished`, `cancelled`, etc.)  
+- Status (`running`, `finished`, `cancelled`, etc.) 
 
-The main thread checks this dictionary every few seconds using a Dash `dcc.Interval` component.
-Each poll updates the UI with the latest progress, messages, and button states.
+In the multi-user version, this dictionary is nested per session: `progress_data[user_id]['progress']`, `progress_data[user_id]['status']`, etc.
 
-This way, the app never blocks or waits directly on the worker thread; it just looks at shared state that both threads can safely read or write.
+The main thread checks each user’s dictionary every few seconds using a Dash `dcc.Interval` component.
+Each poll updates the UI with the latest progress, messages, and button states — without ever blocking or interfering with other users’ jobs.
 
 ---
 
 ## 🛑 Why We Also Need an Event Object
 
-While the background thread is running, we need a safe way to **stop it early** when the user clicks *Cancel*.  
-Python threads can’t be forcefully terminated, so the only reliable solution is **cooperative cancellation**.
+While the background thread is running, we need a safe way to **stop it early** when the user clicks *Cancel*.  Python threads can’t be forcefully terminated, so the only reliable solution is **cooperative cancellation**.
 
 To achieve this, the app uses a `threading.Event` object called `_stop_event`, which acts as a shared signal between the main thread and the worker:
 
 1. When the user clicks *Cancel*, the main thread sets the event:  
    ```python
-   _stop_event.set()
+   _stop_events[user_id].set()
    ```
-2. Inside the processing routine, the worker checks this flag at safe points:
+2. Inside the processing routine (called with `stop_event=_stop_events[user_id]`), the worker checks this flag at safe points:
    ```python
    if stop_event.is_set():
        # stop gracefully after current step
        return
-    ```
-3. When the worker returns "Cancelled", the main Dash callback detects it.  
-It updates the UI with "Processing cancelled for <filename>",  
-re-enables the buttons, and stops the polling loop to end the process cleanly.
+   ```
+3. When the worker returns "Cancelled", the main Dash callback updates the UI and stops polling for that session only.
 
-This pattern ensures that both threads cooperate to stop safely, rather than one being interrupted mid-execution.
+This pattern ensures that multiple background jobs can stop safely and independently.
 
 ## 🧩 Putting It All Together
 
 Here’s how it flows in practice:
 
-1. The user uploads a ZIP and clicks Process
-→ Main thread starts a background thread running `process_gpx_zip()`
-2. The main thread immediately enables the poller
-→ Progress updates appear in the UI every 2 seconds
-3. If the user clicks Cancel, the main thread sets `_stop_event`
-→ The background thread notices it at the next safe check
-4. The worker cleans up and writes status = "cancelled"
-→ The UI shows “Processing cancelled” and re-enables the buttons
+1. The user uploads a ZIP and clicks **Process** → Main thread starts a background thread running `process_gpx_zip()`
+2. The main thread immediately enables the **poller** → Progress updates appear in the UI every 2 seconds
+3. If the user clicks Cancel, the main thread sets `_stop_events[user_id]` → The background thread notices it at the next safe check
+4. The worker cleans up and writes `progress_data[user_id]["status"] = "cancelled"` → The UI shows “Processing cancelled” and re-enables the buttons
 
 This pattern keeps the app responsive and predictable even during long jobs, 
 essential for apps like this one where processing can take minutes per dataset.
@@ -89,9 +96,9 @@ essential for apps like this one where processing can take minutes per dataset.
 | Concept | Purpose |
 |----------|----------|
 | **Background thread** | Runs heavy processing without blocking the Dash UI |
-| **Shared `progress_state`** | Communicates progress, messages, and status |
-| **`_stop_event`** | Allows safe, cooperative cancellation of the worker |
-| **Dash poller (`dcc.Interval`)** | Periodically refreshes UI with latest progress |
+| **Per-user thread & event dictionaries** | Isolate concurrent users and prevent shared state conflicts |
+| **Shared `progress_data[user_id]`** | Communicates progress, messages, and status per session |
+| **Stop event** | Enables safe, cooperative cancellation |
+| **Dash poller (`dcc.Interval`)** | Periodically refreshes the UI with per-user progress |
 
-Together, these components form a **lightweight concurrency layer** within the Dash app.  
-They are simple, reliable, and sufficient for running large geospatial workflows interactively.
+Together, these components form a lightweight concurrency layer that is both **interactive and multi-user aware**, suitable for long-running geospatial workflows.
