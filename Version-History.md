@@ -3,6 +3,16 @@
 A chronological overview of key releases and functional updates for the **Bike Node Network Matcher** app.
 
 ---
+## **v1.0.0** — *Multi-user support and path safety improvements*
+**Release date:** 29-Oct-2025  
+**Type:** Major update  
+
+- Add per-user progress_data
+- Replace global thread objects with per-user dictionaries (_processing_threads, _stop_events)
+- Introduce session-based user IDs via startup callback with uuid
+- Adjust file input/output paths for per-session storage and logging of renamed outputs
+- Simplify unzipping logic
+- Sanitize output file names to avoid download link errors
 
 ## **v0.7.0** — *Cooperative Cancellation*
 **Release date:** 29-Oct-2025  
