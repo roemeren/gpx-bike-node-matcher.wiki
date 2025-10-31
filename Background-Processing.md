@@ -1,4 +1,4 @@
-# ⚙️ Background Processing in the Dash app
+# ⚙️ Background Processing and Multi-User Handling in the Dash App
 
 This page explains why the app uses a **background thread** and an **event object**. Together, they keep the Dash interface responsive while heavy geospatial work runs in the background. 
 
