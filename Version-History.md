@@ -2,7 +2,27 @@
 
 A chronological overview of key releases and functional updates for the **Bike Node Network Matcher** app.
 
+## **v1.1.1** — *Isolate tooltips per user session and unify cleanup logic*
+**Release date:** 02-Nov-2025  
+**Type:** Patch update
+
+- Store `_tooltips_html` in a per-user dictionary, consistent with `_processing_threads` and `_stop_events`
+- Generalize cleanup step to remove all per-session data (threads, events, tooltips) after completion or cancellation
+
 ---
+
+## **v1.1.0** — *Optimize geoprocessing for LITE version and improved asset handling*
+**Release date:** 02-Nov-2025  
+**Type:** Minor update  
+
+- Apply lighter geoprocessing settings and dissolve geometries for the LITE version
+- Add extra memory usage logging for debugging and optimization
+- Move GeoJSON files to the `assets/` folder and serve them directly to reduce memory load
+- Compress GeoJSONs as `.gz` for smaller file sizes and faster loading
+- Split simplification tolerance into separate constants for network and track layers for finer control
+
+---
+
 ## **v1.0.0** — *Multi-user support and path safety improvements*
 **Release date:** 29-Oct-2025  
 **Type:** Major update  
@@ -13,6 +33,8 @@ A chronological overview of key releases and functional updates for the **Bike N
 - Adjust file input/output paths for per-session storage and logging of renamed outputs
 - Simplify unzipping logic
 - Sanitize output file names to avoid download link errors
+
+---
 
 ## **v0.7.0** — *Cooperative Cancellation*
 **Release date:** 29-Oct-2025  
