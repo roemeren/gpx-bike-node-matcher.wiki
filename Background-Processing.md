@@ -4,6 +4,8 @@ This page explains why the app uses a **background thread** and an **event objec
 
 With recent updates, the same mechanism now also supports **multiple concurrent users**, each running their own background job independently.
 
+> ⚠️ Note: Multi-user handling in this app is **designed for convenience and testing**. It does **not** include authentication or strict data isolation, so it should not be used for sensitive or private data in a shared environment.
+
 ---
 
 ## 🧭 Why We Need a Background Thread
