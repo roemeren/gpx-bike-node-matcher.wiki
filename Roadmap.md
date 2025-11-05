@@ -7,7 +7,7 @@
 - [ ] Add activity icon in tooltip
 - [ ] Add option to only process tracks for certain activities
 - [ ] Add hiking node network matching for BE+NL
-- [ ] Investigate incremental refresh of Geofabrik extracts using diff/change files ((e.g. `.osc.gz`)
+- [ ] Investigate incremental refresh of Geofabrik extracts using diff/change files (e.g. `.osc.gz`)
 
 ### 🧰 Technical To-Dos
 - [ ] Refactor constants into config file or centralized script
