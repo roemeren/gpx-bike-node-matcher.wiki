@@ -2,6 +2,13 @@
 
 A chronological overview of key releases and functional updates for the **Bike Node Network Matcher** app.
 
+## **v1.1.2** — *Refactor: split year slider update + clarify btn_disabled mappings*
+**Release date:** 05-Nov-2025  
+**Type:** Patch update
+
+- Moved year slider initialization into separate callback (update_year_slider) for better separation of concerns from progress polling logic.
+- Added inline comments to clarify which components each btn_disabled value controls (process, download, upload, sample file inputs).
+
 ## **v1.1.1** — *Isolate tooltips per user session and unify cleanup logic*
 **Release date:** 02-Nov-2025  
 **Type:** Patch update
