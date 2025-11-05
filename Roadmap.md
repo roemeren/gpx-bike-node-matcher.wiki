@@ -7,9 +7,10 @@
 - [ ] Add activity icon in tooltip
 - [ ] Add option to only process tracks for certain activities
 - [ ] Add hiking node network matching for BE+NL
+- [ ] Investigate incremental refresh of Geofabrik extracts using diff/change files ((e.g. `.osc.gz`)
 
 ### 🧰 Technical To-Dos
-- [ ] Refactor constants into config file  
+- [ ] Refactor constants into config file or centralized script
 - [ ] Add automated checks for data integrity
 - [ ] Fix issue where ZIP files are sometimes processed before being fully uploaded
 - [ ] Fix issue where resetting the map also resets the base layer & deactivates all the optional layers
