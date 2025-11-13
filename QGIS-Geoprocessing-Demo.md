@@ -43,12 +43,12 @@ statistics are stored as **CSV** files.
    - Rename the group to **Cycling Node Network** and layers to `nodes` and `segments`.
 
 3. **Extract identifiers**
-   - In the **nodes** layer's attribute table, calculate a `node` field (integer)  
+   - **Field calculator**: in the **nodes** layer's attribute table, calculate a `node` field (integer)  
      using  
      ```text
      regexp_substr("other_tags", '"rcn_ref"=>"([^"]+)"')
      ```
-   - In the **segments** layer's attribute table, calculate a `segment` field (text)  
+   - **Field calculator**: in the **segments** layer's attribute table, calculate a `segment` field (text)  
      using  
      ```text
      regexp_substr("other_tags", '"ref"=>"([^"]+)"')
@@ -64,52 +64,52 @@ statistics are stored as **CSV** files.
      - Carto Voyager Light: https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png
 
 6. **Reproject and buffer the track**
-   - Reproject `track_011` to `EPSG:25831` → save as `track_011_reprojected`.
-   - Buffer it by **20 m** → save as `tracks_reprojected_buffer.geojson`.
+   - **Reproject layer**: reproject `track_011` to `EPSG:25831` → save as `track_011_reprojected`.
+   - **Buffer**: buffer it by **20 m** → save as `tracks_reprojected_buffer.geojson`.
 
 7. **Clip and reproject the network**
-   - Clip `segments` by the extent of `tracks` (keep full features).  
+   - **Extract/clip by extent**: Clip `segments` by the extent of `tracks` (keep full features).  
      Save as `segments_clipped`.
-   - Reproject to `EPSG:25831` → save as `segments_clipped_reprojected.geojson`.
+   - **Reproject layer**: reproject to `EPSG:25831` → save as `segments_clipped_reprojected.geojson`.
 
 8. **Compute segment length**
-   - Add field `segment_length = $length` to the attribute table of `segments_clipped_reprojected` (verify result using the Measure tool).
+   - **Field calculator**: add field `segment_length = $length` to the attribute table of `segments_clipped_reprojected` (verify result using the Measure tool).
 
-9. **Intersect ride buffer and network**
+9. **Intersection: intersect ride buffer and network**
    - Input: `segments_clipped_reprojected`  
      Overlay: `track_011_reprojected_buffer`  
      - Keep: `osm_id` and `segment_length` from input + `name` from the overlay.
      - Save as `segments_clipped_reprojected_intersection.geojson`.
 
 10. **Calculate intersection metrics**
-    - Add to attribute table of `segments_clipped_reprojected_intersection` layer:
+    - **Field calculator**: Add to attribute table of `segments_clipped_reprojected_intersection` layer:
       - `intersection_length = $length`
       - `intersection_percentage = 100 * "intersection_length" / "segment_length"`
       - `flag_match = intersection_percentage >= 75`
 
 11. **Extract matched segments**
-    - Filter where `flag_match = 1`  
+    - **Extract by attribute**: filter where `flag_match = 1`  
       → save as `segments_clipped_reprojected_intersection_matched.geojson`.
 
-12. **Join attributes**
+12. **Join attributes by field value**
     - Join `segments_clipped_reprojected` with the matched intersections on `osm_id`
       (one-to-one, discard unmatched).  
       Keep all fields from the first layer and only `intersection_length` and `intersection_percentage` from the second layer.  
       Save as `segments_matched.geojson`.
 
 13. **Project nodes and find intersections**
-    - Reproject `nodes` to `EPSG:25831` → `nodes_projected`.  
-    - Buffer `segments_matched` by 20 m → `segments_matched_buffer`.  
-    - Intersect `nodes_projected` with `segments_matched_buffer`.  
+    - **Reproject layer**: reproject `nodes` to `EPSG:25831` → `nodes_projected`.  
+    - **Buffer**: buffer `segments_matched` by 20 m → `segments_matched_buffer`.  
+    - **Intersection**: intersect `nodes_projected` with `segments_matched_buffer`.  
       Keep all fields from the first (nodes) layer and `osm_id` from the second (segments) layer.  
       Save as `nodes_reprojected_intersection.geojson`.
 
 14. **Remove duplicate nodes**
-    - Delete duplicates by `osm_id` → `nodes_reprojected_intersection_deduplicated`.  
+    - Delete duplicates by attribute `osm_id` → `nodes_reprojected_intersection_deduplicated`.  
       (Some duplicates remain because of distinct OSM objects.)
-    - Delete further duplicates by `(node, osm_id_2)` combination.
+    - Delete further duplicates by the attributes combination `(node, osm_id_2)`.
 
-15. **Compute basic statistics**
+15. **Compute basic field statistics**
     - **Segments:** field `segment_length` → count = 33, total length ≈ 63 km.  
       Save as `segments_matched_stats.csv`.  
     - **Nodes:** field `osm_id` → count = 39.  
