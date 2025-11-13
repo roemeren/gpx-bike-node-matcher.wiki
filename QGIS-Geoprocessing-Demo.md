@@ -94,7 +94,7 @@ statistics are stored as **CSV** files.
 12. **Join attributes**
     - Join `segments_clipped_reprojected` with the matched intersections on `osm_id`
       (one-to-one, discard unmatched).  
-      Keep all fields from the first layer and only `intersection_percentage` from the second layer.  
+      Keep all fields from the first layer and only `intersection_length` and `intersection_percentage` from the second layer.  
       Save as `segments_matched.geojson`.
 
 13. **Project nodes and find intersections**
