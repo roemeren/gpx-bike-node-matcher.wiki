@@ -3,17 +3,11 @@
 This QGIS project illustrates, step by step, how the geoprocessing logic
 used by the Dash app works under the hood.
 
-It demonstrates the same workflow described in the wiki page  
-**[🚴‍♂️ How the GPX Track Matching Works](GPX-Track-Matching)**,  
-but implemented manually inside QGIS rather than automated in Python.
+It demonstrates the same workflow described in the wiki page  **[🚴‍♂️ How the GPX Track Matching Works](GPX-Track-Matching)**,  but implemented manually inside QGIS rather than automated in Python.
 
-To explore it, first **unzip `qgis_demo.zip`** (located in the same folder
-as this README) and open `qgis_demo.qgz` in **QGIS 3.x**.  
-You can download QGIS for free at [qgis.org/download](https://qgis.org/download/).
+To explore it, first **unzip `qgis_demo.zip`** (located in the same folder as this README) and open `qgis_demo.qgz` in **QGIS 3.x**. You can download QGIS for free at [qgis.org/download](https://qgis.org/download/).
 
-The project shows how a GPX ride is matched against the official bike
-node network to determine which **segments** and **nodes** were actually
-covered.
+The project shows how a GPX ride is matched against the official bike node network to determine which **segments** and **nodes** were actually covered.
 
 ---
 
