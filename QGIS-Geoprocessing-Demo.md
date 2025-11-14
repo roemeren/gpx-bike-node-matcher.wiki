@@ -50,7 +50,6 @@ statistics are stored as **CSV** files.
 
 4. **Import GPX track**
    - Load `sample_ride.gpx`, move its `tracks` layer outside the default group, and remove the group.
-   - Set a consistent symbology (same color/width for all layers).
 
 5. **Add basemaps**
    - Use the *QuickMapServices* plugin → **Search QMS** for:  
@@ -58,7 +57,8 @@ statistics are stored as **CSV** files.
      - Carto Voyager Light: https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png
 
 6. **Reproject and buffer the track**
-   - **Reproject layer**: reproject `track_011` to `EPSG:25831` → save as `track_011_reprojected`.
+   - **Reproject layer**: reproject `track_011` to `EPSG:25831` → save as `tracks_reprojected`.
+   - **Field calculator**: add field `track_length = $length` to its attribute table.
    - **Buffer**: buffer it by **20 m** → save as `tracks_reprojected_buffer.geojson`.
 
 7. **Clip and reproject the network**
