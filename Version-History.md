@@ -6,7 +6,7 @@ A chronological overview of key releases and functional updates for the **Bike N
 **Release date:** 14-Nov-2025  
 **Type:** Patch update
 
-- Clean up QGIS project for publication as a web map using [`qgis2web` plugin](https://plugins.qgis.org/plugins/qgis2web/)
+- Clean up QGIS project for publication as a web map using [`qgis2web`](https://plugins.qgis.org/plugins/qgis2web/) plugin
 - Add simple demo Dash app to examples folder
 
 ---
