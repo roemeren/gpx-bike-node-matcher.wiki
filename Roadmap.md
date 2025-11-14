@@ -4,6 +4,7 @@
 
 ### 🧭 Medium Term
 - [ ] Filter by activity type (cycling/running)
+- [ ] Improve OSM extraction (e.g. get more attributes for segments & nodes)
 - [ ] Add activity icon in tooltip
 - [ ] Add option to only process tracks for certain activities
 - [ ] Add hiking node network matching for BE+NL
