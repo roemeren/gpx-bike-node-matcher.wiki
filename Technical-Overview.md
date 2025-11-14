@@ -42,6 +42,15 @@ data/
       ├── lite/                     # Belgium-only network (used for the deployed Render app with 512 MB RAM limit)
       └── DATA_VERSION              # Text file containing the current data version tag (YYMMDD)
 
+examples/
+ ├── dash_demo/                     # Minimal demo Dash app
+      ├── assets/                   # Images used by the app
+      ├── dash_demo.ipynb           # Jupyter notebook containing the app
+      └── README.md                 # Describes the Dash demo
+ ├── qgis_demo/                     # QGIS project that illustrates how the GPX track matching works
+      ├── qgis_demo.zip             # Contains the QGIS project and files
+      └── README.md                 # Describes the QGIS demo
+
 scripts/
  ├── geofabrik_date.py              # Helper script to retrieve the latest Geofabrik extract date
  ├── geofabrik_file_list.txt        # List of regional Geofabrik extracts to process (e.g., BE, NL, FR)
