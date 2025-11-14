@@ -63,7 +63,7 @@ statistics are stored as **CSV** files.
 
 7. **Clip and reproject the network**
    - **Extract/clip by extent**: Clip `segments` by the extent of `tracks` (keep full features).  
-     Save as `segments_clipped`.
+     Save as `segments_clipped`. In QGIS apply the filter "segment" LIKE '%-%' to remove a limited number of segments that don't belong to the node network.
    - **Reproject layer**: reproject to `EPSG:25831` → save as `segments_clipped_reprojected.geojson`.
 
 8. **Compute segment length**
@@ -81,15 +81,15 @@ statistics are stored as **CSV** files.
       - `intersection_percentage = 100 * "intersection_length" / "segment_length"`
       - `flag_match = intersection_percentage >= 75`
 
-11. **Extract matched segments**
-    - **Extract by attribute**: filter where `flag_match = 1`  
-      → save as `segments_clipped_reprojected_intersection_matched.geojson`.
-
-12. **Join attributes by field value**
-    - Join `segments_clipped_reprojected` with the matched intersections on `osm_id`
+11. **Join attributes by field value**
+    - Join `segments_clipped_reprojected` with the intersections on `osm_id`
       (one-to-one, discard unmatched).  
-      Keep all fields from the first layer and only `intersection_length` and `intersection_percentage` from the second layer.  
-      Save as `segments_matched.geojson`.
+      Keep all fields from the first layer and only `intersection_length`, `intersection_percentage` and `flag_matched` from the second layer.  
+      Save as `segments_clipped_reprojected_joined.geojson`.
+
+12. **Extract matched segments**
+    - **Extract by attribute**: filter where `flag_match = 1`  
+      → save as `segments_matched.geojson`.
 
 13. **Project nodes and find intersections**
     - **Reproject layer**: reproject `nodes` to `EPSG:25831` → `nodes_projected`.  
