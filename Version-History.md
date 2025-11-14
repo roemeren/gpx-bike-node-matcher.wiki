@@ -2,6 +2,15 @@
 
 A chronological overview of key releases and functional updates for the **Bike Node Network Matcher** app.
 
+## **v1.1.3** — *Refine QGIS project for published web map + add simple Dash demo*
+**Release date:** 14-Nov-2025 
+**Type:** Patch update
+
+- Clean up QGIS project for publication as a web map using [`qgis2web` plugin](https://plugins.qgis.org/plugins/qgis2web/)
+- Add simple demo Dash app to examples folder
+
+---
+
 ## **v1.1.2** — *Refactor: split year slider update + clarify `btn_disabled` mappings*
 **Release date:** 05-Nov-2025  
 **Type:** Patch update
