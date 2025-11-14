@@ -1,7 +1,6 @@
 # 🗺️ QGIS Geoprocessing Demo
 
-This QGIS project illustrates, step by step, how the geoprocessing logic
-used by the Dash app works under the hood.
+This QGIS project shows, step by step, how the Dash app’s GPX track-matching geoprocessing works under the hood.
 
 It demonstrates the same workflow described in the wiki page  **[🚴‍♂️ How the GPX Track Matching Works](GPX-Track-Matching)**,  but implemented manually inside QGIS rather than automated in Python.
 
