@@ -1,6 +1,7 @@
 # Roadmap
 
 ### 🚀 Near Term
+- [ ] Extract reltags from relations (name, network:name, network:type, operator, ref)
 
 ### 🧭 Medium Term
 - [ ] Filter by activity type (cycling/running)
