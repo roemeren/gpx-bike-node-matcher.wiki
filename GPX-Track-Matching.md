@@ -22,11 +22,12 @@ Each buffered track is compared to every bike network segment. If they intersect
 
 Segments with overlap ≥ threshold (e.g. 75%) are considered matched.
 
-##📍 4. Extracting Nodes
+
+## 📍 4. Extracting Nodes
 
 For each matched segment, the app extracts its start and end node IDs (`osm_id_from`, `osm_id_to`), giving the exact set of bike nodes you rode through.
 
-📊 5. Generating Output
+## 📊 5. Generating Output
 
 Finally, three GeoJSON layers are created and zipped for download:
 
